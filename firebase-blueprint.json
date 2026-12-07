@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "Story": {
+      "title": "Story",
+      "description": "An editorial Bengali/English story, video story, or literary feature on Cholo Golpo Shuni.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "excerptBn": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "excerptEn": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "contentBn": { "type": "string", "minLength": 10, "maxLength": 40000 },
+        "contentEn": { "type": "string", "minLength": 10, "maxLength": 40000 },
+        "category": { "type": "string", "enum": ["mystery", "romantic", "horror", "inspiration", "history", "video", "audio"] },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "mediaType": { "type": "string", "enum": ["article", "youtube", "instagram", "tiktok", "audio"] },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorAvatar": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["published", "pending", "rejected"] },
+        "featured": { "type": "boolean" },
+        "isPremium": { "type": "boolean" },
+        "readTimeMin": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "titleBn", "titleEn", "excerptBn", "excerptEn",
+        "contentBn", "contentEn", "category", "coverImage", "mediaType",
+        "authorId", "authorName", "status", "featured", "isPremium",
+        "readTimeMin", "viewsCount", "likesCount", "createdAt", "updatedAt"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Reader comment on a published story.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorAvatar": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "storyId", "authorId", "authorName", "content", "createdAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "Reader reaction on a published story.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["like", "love", "emotional", "thoughtful"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storyId", "userId", "type", "createdAt"]
+    },
+    "AuthorProfile": {
+      "title": "AuthorProfile",
+      "description": "Public profile for a featured story writer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "bioBn": { "type": "string", "maxLength": 1000 },
+        "bioEn": { "type": "string", "maxLength": 1000 },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "badge": { "type": "string", "maxLength": 80 },
+        "followersCount": { "type": "number" },
+        "storiesCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "displayName", "bioBn", "bioEn", "followersCount", "storiesCount", "updatedAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII public reader/writer profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 600 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["reader", "author", "admin"] },
+        "isPremium": { "type": "boolean" },
+        "preferredLang": { "type": "string", "enum": ["bn", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "isPremium", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "PII and end-to-end encrypted personal vault data strictly scoped to owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "subscriptionPlan": { "type": "string", "enum": ["free", "monthly", "yearly"] },
+        "encryptedNotes": { "type": "string", "maxLength": 16000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subscriptionPlan", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved story bookmark for a user.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleBn": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 40 },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storyId", "userId", "titleBn", "titleEn", "category", "savedAt"]
+    },
+    "SubscriptionOrder": {
+      "title": "SubscriptionOrder",
+      "description": "bKash or Rocket premium subscription order record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plan": { "type": "string", "enum": ["monthly", "yearly"] },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "rocket"] },
+        "transactionId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderLast4": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "amountBdt": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "plan", "paymentMethod", "transactionId", "senderLast4", "amountBdt", "status", "createdAt", "updatedAt"]
+    },
+    "AdPlacement": {
+      "title": "AdPlacement",
+      "description": "Configurable ad slot supporting direct link banners or pasted HTML/script code.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slot": { "type": "string", "enum": ["top", "head", "sidebar", "middle", "story_top", "story_middle", "story_bottom", "social_pop", "bottom"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "mode": { "type": "string", "enum": ["link", "code"] },
+        "targetUrl": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "htmlCode": { "type": "string", "maxLength": 8000 },
+        "enabled": { "type": "boolean" },
+        "clicksCount": { "type": "number" },
+        "impressionsCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slot", "title", "mode", "enabled", "clicksCount", "impressionsCount", "updatedAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Live stream and global SEO configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "liveStreamTitleBn": { "type": "string", "maxLength": 200 },
+        "liveStreamTitleEn": { "type": "string", "maxLength": 200 },
+        "liveStreamUrl": { "type": "string", "maxLength": 600 },
+        "isLiveActive": { "type": "boolean" },
+        "seoDefaultTitle": { "type": "string", "maxLength": 160 },
+        "seoDefaultDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "isLiveActive", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time story publication and live stream alert.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleBn": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "messageBn": { "type": "string", "maxLength": 400 },
+        "messageEn": { "type": "string", "maxLength": 400 },
+        "storyId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["new_story", "live", "approval", "system"] },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "titleBn", "titleEn", "messageBn", "messageEn", "type", "targetUserId", "createdAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Reader feedback submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["bug", "feature", "content", "general"] },
+        "rating": { "type": "number" },
+        "message": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "category", "rating", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Stories catalog with moderation status and SEO fields."
+    },
+    "/stories/{storyId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments nested under each story."
+    },
+    "/stories/{storyId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/Reaction" },
+      "description": "User reactions nested under each story."
+    },
+    "/authors/{authorId}": {
+      "schema": { "$ref": "#/entities/AuthorProfile" },
+      "description": "Author profiles linked from stories."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public non-PII user profiles."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII and encrypted personal notes."
+    },
+    "/users/{userId}/bookmarks/{storyId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User-saved bookmarks synced across devices."
+    },
+    "/subscriptions/{orderId}": {
+      "schema": { "$ref": "#/entities/SubscriptionOrder" },
+      "description": "bKash and Rocket subscription orders."
+    },
+    "/ads/{adId}": {
+      "schema": { "$ref": "#/entities/AdPlacement" },
+      "description": "Admin-managed ad placements across head, middle, story, social pop, and bottom slots."
+    },
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Live streaming and SEO defaults configuration."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Real-time notifications for new stories and approvals."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "User feedback collected for portal improvements."
+    }
+  }
+}

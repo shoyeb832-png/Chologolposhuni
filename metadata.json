@@ -1,0 +1,6 @@
+{
+  "name": "Cholo Golpo Shuni - চলো গল্প শুনি",
+  "description": "চলো গল্প শুনি (chologolposhuni.com) — আধুনিক বাংলা গল্প, সাহিত্য, অডিও-ভিডিও কাহিনী ও লাইভ স্ট্রিমিংয়ের একটি পূর্ণাঙ্গ ডিজিটাল পোর্টাল।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
